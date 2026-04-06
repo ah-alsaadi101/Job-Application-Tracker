@@ -1,5 +1,7 @@
 import Image from "next/image";
-
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-between p-24 bg-white">
@@ -14,9 +16,15 @@ export default function Home() {
               Capture, organize, and analyze your job applications in one place.
             </p>
             <div className="flex flex-col items-center gap-4">
-              <button>Get Started For Free</button>
+              <Link href="/sign-up" className="w-full sm:w-auto">
+                <Button size="lg" className="h-12 px-8 text-lg font-medium">
+                  Get Started For Free <ArrowRight className="ml-2" />
+                </Button>
+              </Link>
 
-              <p>free forever, no credit card required</p>
+              <p className="text-sm text-muted-foreground">
+                free forever, no credit card required
+              </p>
             </div>
           </div>
         </section>

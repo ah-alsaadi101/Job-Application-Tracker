@@ -1,8 +1,9 @@
 import { Briefcase } from "lucide-react";
 import { Button } from "./ui/button";
 import Link from "next/link";
+import { get } from "http";
 
-export default function Navbar() {
+export default async function Navbar() {
   return (
     <nav className="border-b border-gray-200 bg-white ">
       <div className="container mx-auto flex h-16 items-center px-4 ">
@@ -14,16 +15,21 @@ export default function Navbar() {
           Job Tracker
         </Link>
         <div className="flex items-center gap-4">
-          <Link href="/sign-in">
-            <Button variant="ghost" className="text-gray-700 hover:text-black ">
-              Log In
-            </Button>
-          </Link>
-          <Link href="/sign-up">
-            <Button className="bg-primary hover:bg-primary/90 text-white ml-4">
-              Start For Free
-            </Button>
-          </Link>
+          <>
+            <Link href="/sign-in">
+              <Button
+                variant="ghost"
+                className="text-gray-700 hover:text-black "
+              >
+                Log In
+              </Button>
+            </Link>
+            <Link href="/sign-up">
+              <Button className="bg-primary hover:bg-primary/90 text-white ml-4">
+                Start For Free
+              </Button>
+            </Link>
+          </>
         </div>
       </div>
     </nav>
